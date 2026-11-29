@@ -6,6 +6,9 @@ services:
       - "4566:4566"
     volumes:
       - ./data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      FLOCI_RUN_AS_ROOT: "true"
     restart: unless-stopped
 
   glue5:
